@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>First-year enrollment from Common Data Set B2 &mdash; NSN College Scoreboard</title>
+<meta name="description" content="Black first-year enrollment counts, full entering-class denominators and race-unknown counts for 40 US institutions, Fall 2023 to 2025, from each institution's own Common Data Set section B2. Free to use with credit.">
+<link rel="canonical" href="https://nsn-scoreboard.github.io/data/">
+<meta property="og:title" content="First-year enrollment from Common Data Set B2">
+<meta property="og:description" content="Counts, denominators and sources for 40 US institutions, Fall 2023 to 2025.">
+<meta property="og:type" content="website">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dataset", "name": "First-year enrollment from Common Data Set section B2", "alternateName": "NSN College Scoreboard enrollment data", "description": "Black or African American non-Hispanic first-time first-year counts and full entering-class denominators, with race-unknown counts, for 40 US institutions across Fall 2023, 2024 and 2025, taken from each institution's own Common Data Set section B2.", "url": "https://nsn-scoreboard.github.io/data/", "license": "https://creativecommons.org/licenses/by/4.0/", "creator": {"@type": "Organization", "name": "NSN College Scoreboard", "url": "https://github.com/nsn-scoreboard"}, "isAccessibleForFree": true, "temporalCoverage": "2023/2025", "spatialCoverage": {"@type": "Place", "name": "United States"}, "variableMeasured": [{"@type": "PropertyValue", "name": "black_count", "description": "Black or African American non-Hispanic, degree-seeking first-time first-year students, CDS section B2"}, {"@type": "PropertyValue", "name": "first_year_total", "description": "Total degree-seeking first-time first-year students, CDS section B2"}, {"@type": "PropertyValue", "name": "race_unknown_count", "description": "Students whose race and ethnicity are not recorded, same column"}], "distribution": [{"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://raw.githubusercontent.com/nsn-scoreboard/data/main/data/nsn_cds_b2_black_firstyear.csv"}, {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://raw.githubusercontent.com/nsn-scoreboard/data/main/data/nsn_cds_b2_black_firstyear.json"}]}</script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+color:#15181d;background:#fff}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header{border-bottom:1px solid #e5e8ec;padding:44px 0 34px;margin-bottom:38px}
+.kicker{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#2f6fd0;font-weight:700;margin:0 0 14px}
+h1{font-size:34px;line-height:1.2;margin:0 0 14px;letter-spacing:-.02em}
+.lede{font-size:18px;color:#444b55;margin:0 0 22px;max-width:62ch}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 6px;padding:0;list-style:none}
+.facts li{background:#f2f5f9;border:1px solid #e0e5ec;border-radius:999px;padding:5px 13px;font-size:13px;color:#39414c}
+.dl{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.dl a{display:inline-block;padding:9px 15px;border-radius:7px;text-decoration:none;font-size:14px;font-weight:600}
+.dl a.p{background:#1f5fc0;color:#fff}
+.dl a.s{background:#fff;color:#1f5fc0;border:1px solid #c6d4e8}
+h2{font-size:23px;margin:44px 0 14px;letter-spacing:-.01em}
+h3{font-size:17px;margin:30px 0 8px}
+p,li{max-width:70ch}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:18px 0}
+th,td{text-align:left;padding:9px 11px;border-bottom:1px solid #eceff3}
+th{font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:#6a7280;font-weight:600;
+border-bottom:2px solid #dde2e9;white-space:nowrap}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tbody tr:hover{background:#fafbfd}
+.inst{margin:0 0 30px;padding:20px 22px;border:1px solid #e5e8ec;border-radius:10px;scroll-margin-top:18px}
+.inst h3{margin:0 0 3px;font-size:19px}
+.scope{font-size:13px;color:#6a7280;margin:0 0 12px}
+.note{font-size:13px;color:#555d68;background:#f7f9fc;border-left:3px solid #c6d4e8;
+padding:9px 13px;margin:12px 0 0;border-radius:0 5px 5px 0}
+.note.warn{background:#fdf7f3;border-left-color:#e0a070}
+.vf{font-size:12px;color:#7a828d;margin-top:10px}
+.bar{display:inline-block;height:9px;background:#4a8fe0;border-radius:2px;vertical-align:middle;margin-right:7px;min-width:2px}
+footer{border-top:1px solid #e5e8ec;margin-top:56px;padding:28px 0 60px;color:#6a7280;font-size:14px}
+a{color:#1f5fc0}
+code{background:#f2f5f9;padding:2px 5px;border-radius:4px;font-size:13px}
+@media (max-width:620px){h1{font-size:27px}.wrap{padding:0 16px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<p class="kicker">NSN College Scoreboard</p>
+<h1>First-year enrollment, from each institution's own Common Data Set</h1>
+<p class="lede">Black or African American non-Hispanic first-time first-year counts, the full entering-class
+denominator behind every share, and the number of students whose race is not recorded &mdash; with the source and
+verification standard for each figure.</p>
+<ul class="facts">
+<li>40 institutions</li><li>Fall 2023 &ndash; 2025</li><li>117 rows</li>
+<li>Common Data Set section B2</li><li>CC BY 4.0</li>
+</ul>
+<div class="dl">
+<a class="p" href="https://raw.githubusercontent.com/nsn-scoreboard/data/main/data/nsn_cds_b2_black_firstyear.csv">Download CSV</a>
+<a class="s" href="https://raw.githubusercontent.com/nsn-scoreboard/data/main/data/nsn_cds_b2_black_firstyear.json">JSON</a>
+<a class="s" href="https://github.com/nsn-scoreboard/data/blob/main/METHODOLOGY.md">Methodology</a>
+<a class="s" href="https://github.com/nsn-scoreboard/data">Repository</a>
+</div>
+</div></header>
+
+<main class="wrap">
+
+<h2>What is measured</h2>
+<p>The share published here is the count in the row <strong>Black or African American, non-Hispanic</strong>
+divided by the <strong>B2 total</strong> for the degree-seeking first-time first-year column. Three properties
+distinguish it from the figures institutions usually publicise:</p>
+<ul>
+<li><strong>One race per student.</strong> Section B2 follows the IPEDS exclusive convention. A student reporting
+more than one race is counted once, under <em>Two or more races</em>, not in each race selected.</li>
+<li><strong>The denominator is the whole entering class</strong>, including nonresident students and those whose
+race is not recorded. It is not a share of students who reported race.</li>
+<li><strong>Press and class-profile figures are excluded.</strong> They are usually multi-select, often use a
+reduced denominator, and are typically larger.</li>
+</ul>
+<p>Harvard's Fall 2025 class is the clearest illustration. The university's own release reports <strong>11.5%</strong>
+Black among students who self-identified their race, counted in every race they selected. The same entering class
+on the CDS B2 basis is <strong>5.80%</strong> (97 of 1,673), with race unknown at 6.1%. Both are Harvard's figures.
+Neither is wrong. They answer different questions.</p>
+
+<h2>Race unknown, Fall 2025</h2>
+<p>Every row carries the share of the entering class whose race is not recorded, because reading a Black share
+without it is misleading &mdash; those students sit inside the denominator. The spread across institutions in a
+single year is wide enough that two Black shares are not strictly comparable unless the unknown shares are
+compared too.</p>
+<table><thead><tr><th>Institution</th><th class="n">Race unknown</th><th class="n">Count</th></tr></thead>
+<tbody><tr><td><a href='#university-of-washington'>University of Washington</a></td><td class='n'>10.22%</td><td class='n'>729 of 7,133</td></tr><tr><td><a href='#carnegie-mellon-university'>Carnegie Mellon University</a></td><td class='n'>9.65%</td><td class='n'>174 of 1,804</td></tr><tr><td><a href='#cornell-university'>Cornell University</a></td><td class='n'>9.28%</td><td class='n'>355 of 3,827</td></tr><tr><td><a href='#university-of-pennsylvania'>University of Pennsylvania</a></td><td class='n'>8.20%</td><td class='n'>198 of 2,414</td></tr><tr><td><a href='#princeton-university'>Princeton University</a></td><td class='n'>8.19%</td><td class='n'>115 of 1,404</td></tr><tr><td><a href='#duke-university'>Duke University</a></td><td class='n'>7.49%</td><td class='n'>131 of 1,749</td></tr><tr><td><a href='#vanderbilt-university'>Vanderbilt University</a></td><td class='n'>7.16%</td><td class='n'>117 of 1,635</td></tr><tr><td><a href='#university-of-chicago'>University of Chicago</a></td><td class='n'>7.05%</td><td class='n'>126 of 1,786</td></tr><tr><td><a href='#northwestern-university'>Northwestern University</a></td><td class='n'>6.59%</td><td class='n'>141 of 2,138</td></tr><tr><td><a href='#harvard-university'>Harvard University</a></td><td class='n'>6.10%</td><td class='n'>102 of 1,673</td></tr><tr><td><a href='#emory-university'>Emory University</a></td><td class='n'>5.96%</td><td class='n'>86 of 1,443</td></tr><tr><td><a href='#new-york-university'>New York University</a></td><td class='n'>4.72%</td><td class='n'>267 of 5,662</td></tr><tr><td><a href='#university-of-texas-at-austin'>University of Texas at Austin</a></td><td class='n'>4.70%</td><td class='n'>465 of 9,900</td></tr><tr><td><a href='#arizona-state-university'>Arizona State University</a></td><td class='n'>4.44%</td><td class='n'>607 of 13,665</td></tr><tr><td><a href='#university-of-north-carolina-at-chapel-hill'>University of North Carolina at Chapel Hill</a></td><td class='n'>4.16%</td><td class='n'>212 of 5,091</td></tr><tr><td><a href='#university-of-arizona'>University of Arizona</a></td><td class='n'>3.68%</td><td class='n'>275 of 7,477</td></tr><tr><td><a href='#university-of-southern-california'>University of Southern California</a></td><td class='n'>3.67%</td><td class='n'>138 of 3,759</td></tr><tr><td><a href='#columbia-university'>Columbia University</a></td><td class='n'>3.56%</td><td class='n'>64 of 1,797</td></tr><tr><td><a href='#yale-university'>Yale University</a></td><td class='n'>3.25%</td><td class='n'>53 of 1,633</td></tr><tr><td><a href='#university-of-notre-dame'>University of Notre Dame</a></td><td class='n'>3.12%</td><td class='n'>66 of 2,118</td></tr><tr><td><a href='#washington-university-in-st-louis'>Washington University in St. Louis</a></td><td class='n'>3.11%</td><td class='n'>61 of 1,961</td></tr><tr><td><a href='#university-of-california-san-diego'>University of California, San Diego</a></td><td class='n'>2.63%</td><td class='n'>205 of 7,801</td></tr><tr><td><a href='#boston-college'>Boston College</a></td><td class='n'>2.46%</td><td class='n'>61 of 2,479</td></tr><tr><td><a href='#massachusetts-institute-of-technology'>Massachusetts Institute of Technology</a></td><td class='n'>2.34%</td><td class='n'>27 of 1,152</td></tr><tr><td><a href='#texas-a-m-university'>Texas A&amp;M University</a></td><td class='n'>2.20%</td><td class='n'>276 of 12,519</td></tr><tr><td><a href='#johns-hopkins-university'>Johns Hopkins University</a></td><td class='n'>2.09%</td><td class='n'>29 of 1,389</td></tr><tr><td><a href='#florida-state-university'>Florida State University</a></td><td class='n'>2.03%</td><td class='n'>133 of 6,558</td></tr><tr><td><a href='#dartmouth-college'>Dartmouth College</a></td><td class='n'>1.83%</td><td class='n'>22 of 1,205</td></tr><tr><td><a href='#georgia-institute-of-technology'>Georgia Institute of Technology</a></td><td class='n'>1.48%</td><td class='n'>60 of 4,059</td></tr><tr><td><a href='#university-of-florida'>University of Florida</a></td><td class='n'>1.30%</td><td class='n'>99 of 7,619</td></tr><tr><td><a href='#california-institute-of-technology'>California Institute of Technology</a></td><td class='n'>1.21%</td><td class='n'>3 of 248</td></tr><tr><td><a href='#university-of-georgia'>University of Georgia</a></td><td class='n'>1.03%</td><td class='n'>64 of 6,195</td></tr></tbody></table>
+
+<h2>How figures are checked</h2>
+<p>Each figure passes five checks &mdash; metric-type match, scale honesty, source-to-claim match, labelling
+consistency and neutrality &mdash; plus two added after they caught real failures.</p>
+<p><strong>Collision check.</strong> Every new denominator is compared against every denominator already in the
+dataset. An exact four-digit match with an unrelated institution stops the figure until the source is re-stated.
+This was added after a submission produced first-year totals matching another university's digit for digit. That
+instance proved to be coincidence &mdash; but internal arithmetic consistency alone could not have told the
+difference, which is the point.</p>
+<p><strong>Most-surprising-cell-first.</strong> The least plausible figure in a submission is verified before the
+others. A 19.5% single-year fall in the University of Arizona's first-year class was confirmed against the
+university's own census release before publication.</p>
+<p>The highest standard a row can meet is a direct download from the institution's own domain, read from the file
+bytes, with a SHA-256 hash recorded. Each institution below states the standard its figures met.</p>
+
+<h2>Known limitations</h2>
+<p>Stated plainly, because a reference source that hides its weak points is not one.</p>
+<ul>
+<li><strong>Brown University is held, not published.</strong> No Common Data Set file exists on any Brown domain.
+The only copies are third-party mirrors, and the Fall 2025 mirror reports a C1 total identical to Brown's Fall
+2024 total &mdash; the signature of a copy error.</li>
+<li><strong>University of Chicago, Fall 2023, is not on the stated basis.</strong> That year's B2 total exceeds the
+university's own first-time first-year count by exactly the number of other-first-year students.</li>
+<li><strong>Fall 2025 is CDS-only.</strong> IPEDS EF2025A has not been released, so no Fall 2025 figure here is
+IPEDS-confirmed.</li>
+<li><strong>Scope is inferred rather than stated</strong> for Emory, the University of Florida and Florida State.</li>
+<li><strong>University of Arizona figures were read from page images</strong>, because Arizona's PDFs carry no
+digits in the text layer.</li>
+</ul>
+<p>Full detail, including every B2/C1 disagreement and all published corrections, is in the
+<a href="https://github.com/nsn-scoreboard/data/blob/main/METHODOLOGY.md">methodology</a>.</p>
+
+<h2>Institutions</h2>
+<section class="inst" id="arizona-state-university">
+<h3>Arizona State University</h3>
+<p class="scope">Campus Immersion; Digital Immersion (IPEDS 483124) excluded</p>
+<table><thead><tr><th>Fall</th><th class="n">Black</th><th class="n">First-year class</th><th class="n">Share</th><th class="n">Race unknown</th><th class="n">Unknown share</th></tr></thead><tbody>
+<tr><td>2023</td><td class='n'>643</td><td class='n'>14,102</td><td class='n'><span class='bar' style='width:25px'></span>4.56%</td><td class='n'>547</td><td class='n'>3.88%</td></tr>
+<tr><td>2024</td><td class='n'>752</td><td class='n'>14,099</td><td class='n'><span class='bar' style='width:29px'></span>5.33%</td><td class='n'>617</td><td class='n'>4.38%</td></tr>
+<tr><td>2025</td><td class='n'>738</td><td class='n'>13,665</td><td class='n'><span class='bar' style='width:30px'></span>5.40%</td><td class='n'>607</td><td class='n'>4.44%</td></tr>
+</tbody></table>
+<p class="note">Arizona Prop 107 (2010) ban state. Fall 2023 C1 gender lines total 14,101 against residency total 14,102.</p>
+<p class="vf"><strong>Verification:</strong> SHA-256 verified; row-sums; C1 cross-checked &middot; <a href="https://uoia.asu.edu/common-data-set">source</a></p>
+</section>
+<section class="inst" id="boston-college">
+<h3>Boston College</h3>
+<p class="scope">Messina College and Woods College excluded</p>
+<table><thead><tr><th>Fall</th><th class="n">Black</th><th class="n">First-year class</th><th class="n">Share</th><th class="n">Race unknown</th><th class="n">Unknown share</th></tr></thead><tbody>
+<tr><td>2023</td><td class='n'>130</td><td class='n'>2,335</td><td class='n'><span class='bar' style='width:31px'></span>5.57%</td><td class='n'>32</td><td class='n'>1.37%</td></tr>
+<tr><td>2024</td><td class='n'>114</td><td class='n'>2,394</td><td class='n'><span class='bar' style='width:26px'></span>4.76%</td><td class='n'>50</td><td class='n'>2.09%</td></tr>
+<tr><td>2025</td><td class='n'>78</td><td class='n'>2,479</td><td class='n'><span class='bar' style='width:17px'></span>3.15%</td><td class='n'>61</td><td class='n'>2.46%</td></tr>
+</tbody></table>
+<p class="note">Fall 2025 AIAN cell blank in source; other eight rows sum to 2,479.</p>
+<p class="vf"><strong>Verification:</strong> row-sums; Fall 2025 cell verified page and row; B2 = C1 all years &middot; <a href="https://www.bc.edu/">source</a></p>
+</section>
+<section class="inst" id="brown-university">
+<h3>Brown University</h3>
+<table><thead><tr><th>Fall</th><th class="n">Black</th><th class="n">First-year class</th><th class="n">Share</th><th class="n">Race unknown</th><th class="n">Unknown share</th></tr></thead><tbody>
+<tr><td>2023</td><td class='n'>&mdash;</td><td class='n'>&mdash;</td><td class='n'><span class='bar' style='width:51px'></span>9.30%</td><td class='n'>&mdash;</td><td class='n'>1.80%</td></tr>
+<tr><td>2024</td><td class='n'>&mdash;</td><td class='n'>&mdash;</td><td class='n'><span class='bar' style='width:30px'></span>5.50%</td><td class='n'>&mdash;</td><td class='n'>5.50%</td></tr>
+<tr><td>2025</td><td class='n'>&mdash;</td><td class='n'>&mdash;</td><td class='n'><span class='bar' style='width:41px'></span>7.40%</td><td class='n'>&mdash;</td><td class='n'>6.90%</td></tr>
+</tbody></table>
+<p class="note warn"><strong>Held.</strong> Counts and denominators are not published for this institution. See the note below and the methodology.</p>
+<p class="note warn">HELD - NOT VERIFIED. No CDS file exists on any Brown domain; oir.brown.edu publishes only a current-year Tableau dashboard with no undergraduate race view. The only copies are third-party mirrors. The Fall 2025 mirror reports C1 as 1,719, which is exactly Brown&#x27;s Fall 2024 B2 total - the signature of a copy error. Mirror figures (counts 158/1,695, 94/1,719, 129/1,750) are deliberately NOT published here. Card #9 stands as posted with its existing disclosure.</p>
+<p class="vf"><strong>Verification:</strong> verified at build time; counts not carried into the working record</p>
+</section>
+<section class="inst" id="california-institute-of-technology">
+<h3>California Institute of Technology</h3>
+<table><thead><tr><th>Fall</th><th class="n">Black</th><th class="n">First-year class</th><th class="n">Share</th><th class="n">Race unknown</th><th class="n">Unknown share</th></tr></thead><tbody>
+<tr><td>2023</td><td class='n'>11</td><td class='n'>266</td><td class='n'><span class='bar' style='width:23px'></span>4.14%</td><td class='n'>0</td><td class='n'>0.00%</td></tr>
+<tr><td>2024</td><td class='n'>12</td><td class='n'>218</td><td class='n'><span class='bar' style='width:30px'></span>5.50%</td><td class='n'>0</td><td class='n'>0.00%</td></tr>
+<tr><td>2025</td><td class='n'>4</td><td class='n'>248</td><td class='n'><span class='bar' style='width:9px'></span>1.61%</td><td class='n'>3</td><td class='n'>1.21%</td></tr>
+</tbody></table>
+<p class="note">2024-25 and 2025-26 text layers partly garbled; B2 read from rendered pages. 2023-24 has a Feb 2025 revision with identical B2.</p>
+<p class="vf"><strong>Verification:</strong> SHA-256 verified; row-sums exact; B1 = B2 = C1 all years &middot; <a href="https://iro.caltech.edu/">source</a></p>
+</section>
+<section class="inst" id="carnegie-mellon-university">
+<h3>Carnegie Mellon University</h3>
+<p class="scope">Pittsburgh campus; Doha excluded (STATED)</p>
+<table><thead><tr><th>Fall</th><th class="n">Black</th><th class="n">First-year class</th><th class="n">Share</th><th class="n">Race unknown</th><th class="n">Unknown share</th></tr></thead><tbody>
+<tr><td>2023</td><td class='n'>77</td><td class='n'>1,708</td><td class='n'><span class='bar' style='width:25px'></span>4.51%</td><td class='n'>86</td><td class='n'>5.04%</td></tr>
+<tr><td>2024</td><td class='n'>39</td><td class='n'>1,808</td><td class='n'><span class='bar' style='width:12px'></span>2.16%</td><td class='n'>127</td><td class='n'>7.02%</td></tr>
+<tr><td>2025</td><td class='n'>56</td><td class='n'>1,804</td><td class='n'><span class='bar' style='width:17px'></span>3.10%</td><td class='n'>174</td><td class='n'>9.65%</td></tr>
+</tbody></table>
+<p class="note">Scope is stated in the file: B1 prints Pittsburgh and Doha first-year rows separately and the B2 header reads Pittsburgh Campus. Doha first-years, not in B2: 115, 118, 121.</p>
+<p class="vf"><strong>Verification:</strong> SHA-256 verified; row-sums exact; B1 = B2 = C1 all years &middot; <a href="https://www.cmu.edu/ira/CDS/">source</a></p>
+</section>
+<section class="inst" id="columbia-university">
+<h3>Columbia University</h3>
+<p class="scope">Columbia College and Columbia Engineering; General Studies excluded</p>
+<table><thead><tr><th>Fall</th><th class="n">Black</th><th class="n">First-year class</th><th class="n">Share</th><th class="n">Race unknown</th><th class="n">Unknown share</th></tr></thead><tbody>
+<tr><td>2023</td><td class='n'>146</td><td class='n'>1,454</td><td class='n'><span class='bar' style='width:55px'></span>10.04%</td><td class='n'>21</td><td class='n'>1.44%</td></tr>
+<tr><td>2024</td><td class='n'>92</td><td class='n'>1,483</td><td class='n'><span class='bar' style='width:34px'></span>6.20%</td><td class='n'>26</td><td class='n'>1.75%</td></tr>
+<tr><td>2025</td><td class='n'>131</td><td class='n'>1,797</td><td class='n'><span class='bar' style='width:40px'></span>7.29%</td><td class='n'>64</td><td class='n'>3.56%</td></tr>
+</tbody></table>
+<p class="note">OPEN FLAG: first-year total rises 21.2% from 1,483 (2024) to 1,797 (2025). 2023 and 2024 denominators not independently re-checked.</p>
+<p class="vf"><strong>Verification:</strong> row-sums (2025 nine rows sum to 1,797) &middot; <a href="https://opir.columbia.edu/">source</a></p>
+</section>
+<section class="inst" id="cornell-university">
+<h3>Cornell University</h3>
+<table><thead><tr><th>Fall</th><th class="n">Black</th><th class="n">First-year class</th><th class="n">Share</th><th class="n">Race unknown</th><th class="n">Unknown share</th></tr></thead><tbody>
+<tr><td>2023</td><td class='n'>261</td><td class='n'>3,537</td><td class='n'><span class='bar' style='width:41px'></span>7.38%</td><td class='n'>181</td><td class='n'>5.12%</td></tr>
+<tr><td>2024</td><td class='n'>150</td><td class='n'>3,525</td><td class='n'><span class='bar' style='width:23px'></span>4.26%</td><td class='n'>307</td><td class='n'>8.71%</td></tr>
+<tr><td>2025</td><td class='n'>182</td><td class='n'>3,827</td><td class='n'><span class='bar' style='width:26px'></span>4.76%</td><td class='n'>355</td><td class='n'>9.28%</td></tr>
+</tbody></table>
+<p class="note">Full nine-category breakdown published on Card #18 (Fall 2025).</p>
+<p class="vf"><strong>Verification:</strong> row-sums exact + IPEDS 2023-24</p>
+</section>
+<section class="inst" id="dartmouth-college">
+<h3>Dartmouth College</h3>
+<table><thead><tr><th>Fall</th><th class="n">Black</th><th class="n">First-year class</th><th class="n">Share</th><th class="n">Race unknown</th><th class="n">Unknown share</th></tr></thead><tbody>
+<tr><td>2023</td><td class='n'>75</td><td class='n'>1,206</td><td class='n'><span class='bar' style='width:34px'></span>6.22%</td><td class='n'>31</td><td class='n'>2.57%</td></tr>
+<tr><td>2024</td><td class='n'>70</td><td class='n'>1,182</td><td class='n'><span class='bar' style='width:33px'></span>5.92%</td><td class='n'>67</td><td class='n'>5.67%</td></tr>
+<tr><td>2025</td><td class='n'>53</td><td class='n'>1,205</td><td class='n'><span class='bar' style='width:24px'></span>4.40%</td><td class='n'>22</td><td class='n'>1.83%</td></tr>
+</tbody></table>
+<p class="note">C1 is +3 in Fall 2023. NHPI first-year cell blank in 2024 and 2025, treated as zero.</p>
+<p class="vf"><strong>Verification:</strong> SHA-256 verified; row-sums exact; B1 and C1 cross-checked &middot; <a href="https://dartmouth.edu/oir/">source</a></p>
+</section>
+<section class="inst" id="duke-university">
+<h3>Duke University</h3>
+<table><thead><tr><th>Fall</th><th class="n">Black</th><th class="n">First-year class</th><th class="n">Share</th><th class="n">Race unknown</th><th class="n">Unknown share</th></tr></thead><tbody>
+<tr><td>2023</td><td class='n'>131</td><td class='n'>1,742</td><td class='n'><span class='bar' style='width:41px'></span>7.52%</td><td class='n'>78</td><td class='n'>4.48%</td></tr>
+<tr><td>2024</td><td class='n'>154</td><td class='n'>1,740</td><td class='n'><span class='bar' style='width:49px'></span>8.85%</td><td class='n'>185</td><td class='n'>10.63%</td></tr>
+<tr><td>2025</td><td class='n'>113</td><td class='n'>1,749</td><td class='n'><span class='bar' style='width:36px'></span>6.46%</td><td class='n'>131</td><td class='n'>7.49%</td></tr>
+</tbody></table>
+<p class="note">Duke class-profile figures (13/13/7) excluded as wrong metric.</p>
+<p class="vf"><strong>Verification:</strong> row-sums</p>
+</section>
+<section class="inst" id="emory-university">
+<h3>Emory University</h3>
+<p class="scope">Atlanta campus; Oxford College excluded (INFERRED)</p>
+<table><thead><tr><th>Fall</th><th class="n">Black</th><th class="n">First-year class</th><th class="n">Share</th><th class="n">Race unknown</th><th class="n">Unknown share</th></tr></thead><tbody>
+<tr><td>2023</td><td class='n'>142</td><td class='n'>1,426</td><td class='n'><span class='bar' style='width:55px'></span>9.96%</td><td class='n'>19</td><td class='n'>1.33%</td></tr>
+<tr><td>2024</td><td class='n'>143</td><td class='n'>1,438</td><td class='n'><span class='bar' style='width:55px'></span>9.94%</td><td class='n'>81</td><td class='n'>5.63%</td></tr>
+<tr><td>2025</td><td class='n'>126</td><td class='n'>1,443</td><td class='n'><span class='bar' style='width:48px'></span>8.73%</td><td class='n'>86</td><td class='n'>5.96%</td></tr>
+</tbody></table>
+<p class="note warn">SCOPE INFERRED, NOT STATED: the files never name a campus. Scope derived from an exact IPEDS match to UNITID 139658 (Atlanta); Oxford College is separate UNITID 487092 and is absent from these tables.</p>
+<p class="vf"><strong>Verification:</strong> SHA-256 verified; row-sums exact; B1 = B2 = C1 all years &middot; <a href="https://provost.emory.edu/">source</a></p>
+</section>
+<section class="inst" id="florida-state-university">
+<h3>Florida State University</h3>
+<p class="scope">Panama City FL included; Republic of Panama excluded (INFERRED)</p>
+<table><thead><tr><th>Fall</th><th class="n">Black</th><th class="n">First-year class</th><th class="n">Share</th><th class="n">Race unknown</th><th class="n">Unknown share</th></tr></thead><tbody>
+<tr><td>2023</td><td class='n'>354</td><td class='n'>5,889</td><td class='n'><span class='bar' style='width:33px'></span>6.01%</td><td class='n'>80</td><td class='n'>1.36%</td></tr>
+<tr><td>2024</td><td class='n'>374</td><td class='n'>5,850</td><td class='n'><span class='bar' style='width:35px'></span>6.39%</td><td class='n'>114</td><td class='n'>1.95%</td></tr>
+<tr><td>2025</td><td class='n'>409</td><td class='n'>6,558</td><td class='n'><span class='bar' style='width:34px'></span>6.24%</td><td class='n'>133</td><td class='n'>2.03%</td></tr>
+</tbody></table>
+<p class="note">Florida (2000) ban state. FSU serves the CDS from a dynamic web form rather than a fixed file. C1 exceeds B2 by 1, 5 and 1.</p>
+<p class="vf"><strong>Verification:</strong> SHA-256 of saved HTML responses; row-sums exact; C1 cross-checked &middot; <a href="https://www.ir.fsu.edu/commondataset.aspx">source</a></p>
+</section>
+<section class="inst" id="georgetown-university">
+<h3>Georgetown University</h3>
+<p class="scope">Main campus; Qatar excluded</p>
+<table><thead><tr><th>Fall</th><th class="n">Black</th><th class="n">First-year class</th><th class="n">Share</th><th class="n">Race unknown</th><th class="n">Unknown share</th></tr></thead><tbody>
+<tr><td>2023</td><td class='n'>87</td><td class='n'>1,599</td><td class='n'><span class='bar' style='width:30px'></span>5.44%</td><td class='n'>&mdash;</td><td class='n'>&mdash;</td></tr>
+<tr><td>2024</td><td class='n'>87</td><td class='n'>1,575</td><td class='n'><span class='bar' style='width:30px'></span>5.52%</td><td class='n'>&mdash;</td><td class='n'>&mdash;</td></tr>
+<tr><td>2025</td><td class='n'>70</td><td class='n'>1,589</td><td class='n'><span class='bar' style='width:24px'></span>4.41%</td><td class='n'>&mdash;</td><td class='n'>&mdash;</td></tr>
+</tbody></table>
+<p class="vf"><strong>Verification:</strong> row-sums</p>
+</section>
+<section class="inst" id="georgia-institute-of-technology">
+<h3>Georgia Institute of Technology</h3>
+<table><thead><tr><th>Fall</th><th class="n">Black</th><th class="n">First-year class</th><th class="n">Share</th><th class="n">Race unknown</th><th class="n">Unknown share</th></tr></thead><tbody>
+<tr><td>2023</td><td class='n'>343</td><td class='n'>3,760</td><td class='n'><span class='bar' style='width:50px'></span>9.12%</td><td class='n'>41</td><td class='n'>1.09%</td></tr>
+<tr><td>2024</td><td class='n'>300</td><td class='n'>3,846</td><td class='n'><span class='bar' style='width:43px'></span>7.80%</td><td class='n'>46</td><td class='n'>1.20%</td></tr>
+<tr><td>2025</td><td class='n'>285</td><td class='n'>4,059</td><td class='n'><span class='bar' style='width:39px'></span>7.02%</td><td class='n'>60</td><td class='n'>1.48%</td></tr>
+</tbody></table>
+<p class="note">B2 against C1: 2024 3,846 vs 3,850; 2025 4,059 vs 4,071. B2 used. Blank AIAN cells in 2024-25 are zero by totals.</p>
+<p class="vf"><strong>Verification:</strong> row-sums; Fall 2023 cell verified page and row &middot; <a href="https://irp.gatech.edu/">source</a></p>
+</section>
+<section class="inst" id="harvard-university">
+<h3>Harvard University</h3>
+<table><thead><tr><th>Fall</th><th class="n">Black</th><th class="n">First-year class</th><th class="n">Share</th><th class="n">Race unknown</th><th class="n">Unknown share</th></tr></thead><tbody>
+<tr><td>2023</td><td class='n'>169</td><td class='n'>1,644</td><td class='n'><span class='bar' style='width:57px'></span>10.28%</td><td class='n'>33</td><td class='n'>2.01%</td></tr>
+<tr><td>2024</td><td class='n'>112</td><td class='n'>1,641</td><td class='n'><span class='bar' style='width:38px'></span>6.83%</td><td class='n'>117</td><td class='n'>7.13%</td></tr>
+<tr><td>2025</td><td class='n'>97</td><td class='n'>1,673</td><td class='n'><span class='bar' style='width:32px'></span>5.80%</td><td class='n'>102</td><td class='n'>6.10%</td></tr>
+</tbody></table>
+<p class="note">Supersedes Card #1, which used Harvard&#x27;s own release figures (multi-select, race reporters only). Not comparable to B2.</p>
+<p class="vf"><strong>Verification:</strong> row-sums + B1/C1 + IPEDS 2023-24 &middot; <a href="https://oira.harvard.edu/">source</a></p>
+</section>
+<section class="inst" id="johns-hopkins-university">
+<h3>Johns Hopkins University</h3>
+<p class="scope">Krieger, Whiting and Peabody</p>
+<table><thead><tr><th>Fall</th><th class="n">Black</th><th class="n">First-year class</th><th class="n">Share</th><th class="n">Race unknown</th><th class="n">Unknown share</th></tr></thead><tbody>
+<tr><td>2023</td><td class='n'>139</td><td class='n'>1,418</td><td class='n'><span class='bar' style='width:54px'></span>9.80%</td><td class='n'>23</td><td class='n'>1.62%</td></tr>
+<tr><td>2024</td><td class='n'>48</td><td class='n'>1,389</td><td class='n'><span class='bar' style='width:19px'></span>3.46%</td><td class='n'>42</td><td class='n'>3.02%</td></tr>
+<tr><td>2025</td><td class='n'>56</td><td class='n'>1,389</td><td class='n'><span class='bar' style='width:22px'></span>4.03%</td><td class='n'>29</td><td class='n'>2.09%</td></tr>
+</tbody></table>
+<p class="note">Highest sourcing standard in the set. Fall 2025 C1 enrolled is 1,378 against B2&#x27;s 1,389; B1 and H1 both give 1,389, so B2 used.</p>
+<p class="vf"><strong>Verification:</strong> SHA-256 verified against JHU&#x27;s own files + B1/C1 + IPEDS EF2024 &middot; <a href="https://oira.jhu.edu/">source</a></p>
+</section>
+<section class="inst" id="massachusetts-institute-of-technology">
+<h3>Massachusetts Institute of Technology</h3>
+<table><thead><tr><th>Fall</th><th class="n">Black</th><th class="n">First-year class</th><th class="n">Share</th><th class="n">Race unknown</th><th class="n">Unknown share</th></tr></thead><tbody>
+<tr><td>2023</td><td class='n'>98</td><td class='n'>1,091</td><td class='n'><span class='bar' style='width:49px'></span>8.98%</td><td class='n'>26</td><td class='n'>2.38%</td></tr>
+<tr><td>2024</td><td class='n'>41</td><td class='n'>1,098</td><td class='n'><span class='bar' style='width:21px'></span>3.73%</td><td class='n'>25</td><td class='n'>2.28%</td></tr>
+<tr><td>2025</td><td class='n'>68</td><td class='n'>1,152</td><td class='n'><span class='bar' style='width:32px'></span>5.90%</td><td class='n'>27</td><td class='n'>2.34%</td></tr>
+</tbody></table>
+<p class="note">MIT publishes the CDS as HTML, not a file, so hashes are of saved pages. C1 is +1 in 2023 and +8 in 2024.</p>
+<p class="vf"><strong>Verification:</strong> SHA-256 of saved HTML pages; row-sums exact; B1 and C1 cross-checked &middot; <a href="https://ir.mit.edu/">source</a></p>
+</section>
+<section class="inst" id="new-york-university">
+<h3>New York University</h3>
+<p class="scope">New York campus; Abu Dhabi and Shanghai excluded</p>
+<table><thead><tr><th>Fall</th><th class="n">Black</th><th class="n">First-year class</th><th class="n">Share</th><th class="n">Race unknown</th><th class="n">Unknown share</th></tr></thead><tbody>
+<tr><td>2023</td><td class='n'>434</td><td class='n'>5,818</td><td class='n'><span class='bar' style='width:41px'></span>7.46%</td><td class='n'>197</td><td class='n'>3.39%</td></tr>
+<tr><td>2024</td><td class='n'>237</td><td class='n'>5,641</td><td class='n'><span class='bar' style='width:23px'></span>4.20%</td><td class='n'>292</td><td class='n'>5.18%</td></tr>
+<tr><td>2025</td><td class='n'>195</td><td class='n'>5,662</td><td class='n'><span class='bar' style='width:19px'></span>3.44%</td><td class='n'>267</td><td class='n'>4.72%</td></tr>
+</tbody></table>
+<p class="note">Fall 2024 B2 total 5,641 against C1 5,666; share is 4.20% either way.</p>
+<p class="vf"><strong>Verification:</strong> row-sums exact + IPEDS EF2023A/EF2024A; 2024 independently confirmed</p>
+</section>
+<section class="inst" id="northwestern-university">
+<h3>Northwestern University</h3>
+<table><thead><tr><th>Fall</th><th class="n">Black</th><th class="n">First-year class</th><th class="n">Share</th><th class="n">Race unknown</th><th class="n">Unknown share</th></tr></thead><tbody>
+<tr><td>2023</td><td class='n'>181</td><td class='n'>2,111</td><td class='n'><span class='bar' style='width:47px'></span>8.57%</td><td class='n'>67</td><td class='n'>3.17%</td></tr>
+<tr><td>2024</td><td class='n'>230</td><td class='n'>2,105</td><td class='n'><span class='bar' style='width:60px'></span>10.93%</td><td class='n'>108</td><td class='n'>5.13%</td></tr>
+<tr><td>2025</td><td class='n'>191</td><td class='n'>2,138</td><td class='n'><span class='bar' style='width:49px'></span>8.93%</td><td class='n'>141</td><td class='n'>6.59%</td></tr>
+</tbody></table>
+<p class="note">C1 is +1 in Fall 2025.</p>
+<p class="vf"><strong>Verification:</strong> SHA-256 verified own domain; row-sums exact; B1 and C1 cross-checked &middot; <a href="https://enrollment.northwestern.edu/data/">source</a></p>
+</section>
+<section class="inst" id="pennsylvania-state-university">
+<h3>Pennsylvania State University</h3>
+<p class="scope">University Park</p>
+<table><thead><tr><th>Fall</th><th class="n">Black</th><th class="n">First-year class</th><th class="n">Share</th><th class="n">Race unknown</th><th class="n">Unknown share</th></tr></thead><tbody>
+<tr><td>2023</td><td class='n'>468</td><td class='n'>9,040</td><td class='n'><span class='bar' style='width:28px'></span>5.18%</td><td class='n'>&mdash;</td><td class='n'>&mdash;</td></tr>
+<tr><td>2024</td><td class='n'>359</td><td class='n'>9,167</td><td class='n'><span class='bar' style='width:22px'></span>3.92%</td><td class='n'>&mdash;</td><td class='n'>&mdash;</td></tr>
+<tr><td>2025</td><td class='n'>407</td><td class='n'>9,148</td><td class='n'><span class='bar' style='width:24px'></span>4.45%</td><td class='n'>&mdash;</td><td class='n'>&mdash;</td></tr>
+</tbody></table>
+<p class="vf"><strong>Verification:</strong> row-sums</p>
+</section>
+<section class="inst" id="princeton-university">
+<h3>Princeton University</h3>
+<table><thead><tr><th>Fall</th><th class="n">Black</th><th class="n">First-year class</th><th class="n">Share</th><th class="n">Race unknown</th><th class="n">Unknown share</th></tr></thead><tbody>
+<tr><td>2023</td><td class='n'>123</td><td class='n'>1,364</td><td class='n'><span class='bar' style='width:50px'></span>9.02%</td><td class='n'>62</td><td class='n'>4.55%</td></tr>
+<tr><td>2024</td><td class='n'>125</td><td class='n'>1,407</td><td class='n'><span class='bar' style='width:49px'></span>8.88%</td><td class='n'>108</td><td class='n'>7.68%</td></tr>
+<tr><td>2025</td><td class='n'>70</td><td class='n'>1,404</td><td class='n'><span class='bar' style='width:27px'></span>4.99%</td><td class='n'>115</td><td class='n'>8.19%</td></tr>
+</tbody></table>
+<p class="note">Unknown counts bot-supplied, not independently confirmed. Class of 2030 release figure (8.4%) is a different basis.</p>
+<p class="vf"><strong>Verification:</strong> 2025 verified against Princeton&#x27;s admissions statistics page</p>
+</section>
+<section class="inst" id="stanford-university">
+<h3>Stanford University</h3>
+<table><thead><tr><th>Fall</th><th class="n">Black</th><th class="n">First-year class</th><th class="n">Share</th><th class="n">Race unknown</th><th class="n">Unknown share</th></tr></thead><tbody>
+<tr><td>2025</td><td class='n'>68</td><td class='n'>1,866</td><td class='n'><span class='bar' style='width:20px'></span>3.64%</td><td class='n'>&mdash;</td><td class='n'>&mdash;</td></tr>
+</tbody></table>
+<p class="note">Fall 2025 B2 includes deferred-enrollment students and, from 2025-26, early-start athletes; C1 excludes them (1,839 vs 1,866). Basis differs from other years. 2023 and 2024 counts not carried into the record.</p>
+<p class="vf"><strong>Verification:</strong> row-sums</p>
+</section>
+<section class="inst" id="texas-a-m-university">
+<h3>Texas A&amp;M University</h3>
+<p class="scope">College Station; Galveston and McAllen appear to be INCLUDED; Qatar unverified</p>
+<table><thead><tr><th>Fall</th><th class="n">Black</th><th class="n">First-year class</th><th class="n">Share</th><th class="n">Race unknown</th><th class="n">Unknown share</th></tr></thead><tbody>
+<tr><td>2023</td><td class='n'>364</td><td class='n'>13,753</td><td class='n'><span class='bar' style='width:15px'></span>2.65%</td><td class='n'>54</td><td class='n'>0.39%</td></tr>
+<tr><td>2024</td><td class='n'>341</td><td class='n'>12,530</td><td class='n'><span class='bar' style='width:15px'></span>2.72%</td><td class='n'>186</td><td class='n'>1.48%</td></tr>
+<tr><td>2025</td><td class='n'>344</td><td class='n'>12,519</td><td class='n'><span class='bar' style='width:15px'></span>2.75%</td><td class='n'>276</td><td class='n'>2.20%</td></tr>
+</tbody></table>
+<p class="note warn">CORRECTED SCOPE: NSN previously stated Galveston was excluded. That was wrong. The CDS does not separate Galveston or McAllen, and A&amp;M&#x27;s own Sept 27 2024 release gives 12,531 first-time students including Galveston and McAllen against a CDS Fall 2024 B2 total of 12,530. Texas A&amp;M has not considered race since 1996. C1 runs 32 to 35 below B2 each year. B1 and C1 are form fields with no text layer, read from rendered pages.</p>
+<p class="vf"><strong>Verification:</strong> SHA-256 verified; row-sums exact; Fall 2025 own domain, 2023 and 2024 archive-only &middot; <a href="https://abpa.tamu.edu/">source</a></p>
+</section>
+<section class="inst" id="the-ohio-state-university">
+<h3>The Ohio State University</h3>
+<p class="scope">Columbus</p>
+<table><thead><tr><th>Fall</th><th class="n">Black</th><th class="n">First-year class</th><th class="n">Share</th><th class="n">Race unknown</th><th class="n">Unknown share</th></tr></thead><tbody>
+<tr><td>2023</td><td class='n'>542</td><td class='n'>8,061</td><td class='n'><span class='bar' style='width:37px'></span>6.72%</td><td class='n'>&mdash;</td><td class='n'>&mdash;</td></tr>
+<tr><td>2024</td><td class='n'>554</td><td class='n'>9,606</td><td class='n'><span class='bar' style='width:32px'></span>5.77%</td><td class='n'>&mdash;</td><td class='n'>&mdash;</td></tr>
+<tr><td>2025</td><td class='n'>514</td><td class='n'>8,248</td><td class='n'><span class='bar' style='width:34px'></span>6.23%</td><td class='n'>&mdash;</td><td class='n'>&mdash;</td></tr>
+</tbody></table>
+<p class="vf"><strong>Verification:</strong> 2023 verified against OSU&#x27;s CDS PDF</p>
+</section>
+<section class="inst" id="university-of-arizona">
+<h3>University of Arizona</h3>
+<p class="scope">Institution-level; scope not stated in CDS</p>
+<table><thead><tr><th>Fall</th><th class="n">Black</th><th class="n">First-year class</th><th class="n">Share</th><th class="n">Race unknown</th><th class="n">Unknown share</th></tr></thead><tbody>
+<tr><td>2023</td><td class='n'>409</td><td class='n'>9,158</td><td class='n'><span class='bar' style='width:25px'></span>4.47%</td><td class='n'>245</td><td class='n'>2.68%</td></tr>
+<tr><td>2024</td><td class='n'>419</td><td class='n'>9,287</td><td class='n'><span class='bar' style='width:25px'></span>4.51%</td><td class='n'>310</td><td class='n'>3.34%</td></tr>
+<tr><td>2025</td><td class='n'>345</td><td class='n'>7,477</td><td class='n'><span class='bar' style='width:25px'></span>4.61%</td><td class='n'>275</td><td class='n'>3.68%</td></tr>
+</tbody></table>
+<p class="note">Values read from page renders: the PDFs carry no digits in the text layer. Fall 2025 first-year class fell 19.5%, corroborated outside the CDS by UA&#x27;s Sept 25 2025 census release (7,506 first-years) and UA institutional research (9,314 in Fall 2024). C1 gaps: 2024 9,240; 2025 7,492.</p>
+<p class="vf"><strong>Verification:</strong> SHA-256 verified; row-sums; B1 = B2 all years &middot; <a href="https://uair.arizona.edu/">source</a></p>
+</section>
+<section class="inst" id="university-of-california-berkeley">
+<h3>University of California, Berkeley</h3>
+<table><thead><tr><th>Fall</th><th class="n">Black</th><th class="n">First-year class</th><th class="n">Share</th><th class="n">Race unknown</th><th class="n">Unknown share</th></tr></thead><tbody>
+<tr><td>2023</td><td class='n'>129</td><td class='n'>6,641</td><td class='n'><span class='bar' style='width:11px'></span>1.94%</td><td class='n'>&mdash;</td><td class='n'>&mdash;</td></tr>
+<tr><td>2024</td><td class='n'>127</td><td class='n'>6,272</td><td class='n'><span class='bar' style='width:11px'></span>2.02%</td><td class='n'>&mdash;</td><td class='n'>&mdash;</td></tr>
+<tr><td>2025</td><td class='n'>117</td><td class='n'>6,687</td><td class='n'><span class='bar' style='width:10px'></span>1.75%</td><td class='n'>&mdash;</td><td class='n'>&mdash;</td></tr>
+</tbody></table>
+<p class="note">California Prop 209 (1996) ban state. Primary source was a Google Sheet; disclosed at the time.</p>
+<p class="vf"><strong>Verification:</strong> 2023 verified count-for-count against Berkeley&#x27;s own CDS</p>
+</section>
+<section class="inst" id="university-of-california-san-diego">
+<h3>University of California, San Diego</h3>
+<table><thead><tr><th>Fall</th><th class="n">Black</th><th class="n">First-year class</th><th class="n">Share</th><th class="n">Race unknown</th><th class="n">Unknown share</th></tr></thead><tbody>
+<tr><td>2023</td><td class='n'>144</td><td class='n'>7,007</td><td class='n'><span class='bar' style='width:11px'></span>2.06%</td><td class='n'>154</td><td class='n'>2.20%</td></tr>
+<tr><td>2024</td><td class='n'>93</td><td class='n'>7,330</td><td class='n'><span class='bar' style='width:7px'></span>1.27%</td><td class='n'>202</td><td class='n'>2.76%</td></tr>
+<tr><td>2025</td><td class='n'>97</td><td class='n'>7,801</td><td class='n'><span class='bar' style='width:7px'></span>1.24%</td><td class='n'>205</td><td class='n'>2.63%</td></tr>
+</tbody></table>
+<p class="note">California Prop 209 (1996) ban state. A file named CDS_2024-2025_Final1.pdf on the same site is misnamed and carries 2025-26 figures; not used.</p>
+<p class="vf"><strong>Verification:</strong> SHA-256 verified; row-sums exact; B1 = B2 = C1 all years &middot; <a href="https://ir.ucsd.edu/stats/undergrad/">source</a></p>
+</section>
+<section class="inst" id="university-of-chicago">
+<h3>University of Chicago</h3>
+<table><thead><tr><th>Fall</th><th class="n">Black</th><th class="n">First-year class</th><th class="n">Share</th><th class="n">Race unknown</th><th class="n">Unknown share</th></tr></thead><tbody>
+<tr><td>2023</td><td class='n'>115</td><td class='n'>1,749</td><td class='n'><span class='bar' style='width:36px'></span>6.58%</td><td class='n'>46</td><td class='n'>2.63%</td></tr>
+<tr><td>2024</td><td class='n'>97</td><td class='n'>1,726</td><td class='n'><span class='bar' style='width:31px'></span>5.62%</td><td class='n'>52</td><td class='n'>3.01%</td></tr>
+<tr><td>2025</td><td class='n'>71</td><td class='n'>1,786</td><td class='n'><span class='bar' style='width:22px'></span>3.98%</td><td class='n'>126</td><td class='n'>7.05%</td></tr>
+</tbody></table>
+<p class="note warn">FALL 2023 BASIS PROBLEM: B2 total 1,749 exceeds B1 first-time first-year 1,625 by exactly 124, which equals B1&#x27;s other-first-year rows. That year&#x27;s B2 column includes non-first-time students, so the Fall 2023 figure is not on the first-time first-year basis used elsewhere. No corrected figure can be computed because the 115 Black count is not broken out. 2024 and 2025 are clean (B2 = B1 = C1). Files served from the university&#x27;s WordPress CDN.</p>
+<p class="vf"><strong>Verification:</strong> SHA-256 verified; row-sums exact; B1 and C1 cross-checked &middot; <a href="https://data.uchicago.edu/">source</a></p>
+</section>
+<section class="inst" id="university-of-florida">
+<h3>University of Florida</h3>
+<p class="scope">Main Campus; UF Online excluded (INFERRED)</p>
+<table><thead><tr><th>Fall</th><th class="n">Black</th><th class="n">First-year class</th><th class="n">Share</th><th class="n">Race unknown</th><th class="n">Unknown share</th></tr></thead><tbody>
+<tr><td>2023</td><td class='n'>378</td><td class='n'>6,762</td><td class='n'><span class='bar' style='width:31px'></span>5.59%</td><td class='n'>102</td><td class='n'>1.51%</td></tr>
+<tr><td>2024</td><td class='n'>323</td><td class='n'>7,513</td><td class='n'><span class='bar' style='width:24px'></span>4.30%</td><td class='n'>124</td><td class='n'>1.65%</td></tr>
+<tr><td>2025</td><td class='n'>279</td><td class='n'>7,619</td><td class='n'><span class='bar' style='width:20px'></span>3.66%</td><td class='n'>99</td><td class='n'>1.30%</td></tr>
+</tbody></table>
+<p class="note warn">Florida (2000) ban state. SCOPE INFERRED: every page is headed UF Main Campus and UF Online is a separate IPEDS unit (484473), but the file does not state the exclusion.</p>
+<p class="vf"><strong>Verification:</strong> SHA-256 verified; row-sums exact; B1 = B2 = C1 all years &middot; <a href="https://data-apps.ir.aa.ufl.edu/public/cds/">source</a></p>
+</section>
+<section class="inst" id="university-of-georgia">
+<h3>University of Georgia</h3>
+<table><thead><tr><th>Fall</th><th class="n">Black</th><th class="n">First-year class</th><th class="n">Share</th><th class="n">Race unknown</th><th class="n">Unknown share</th></tr></thead><tbody>
+<tr><td>2023</td><td class='n'>333</td><td class='n'>6,146</td><td class='n'><span class='bar' style='width:30px'></span>5.42%</td><td class='n'>68</td><td class='n'>1.11%</td></tr>
+<tr><td>2024</td><td class='n'>390</td><td class='n'>6,169</td><td class='n'><span class='bar' style='width:35px'></span>6.32%</td><td class='n'>104</td><td class='n'>1.69%</td></tr>
+<tr><td>2025</td><td class='n'>434</td><td class='n'>6,195</td><td class='n'><span class='bar' style='width:39px'></span>7.01%</td><td class='n'>64</td><td class='n'>1.03%</td></tr>
+</tbody></table>
+<p class="note">2023 C1 6,150 against B2 6,146. B2 used.</p>
+<p class="vf"><strong>Verification:</strong> row-sums; Fall 2025 cell verified page and row &middot; <a href="https://oir.uga.edu/">source</a></p>
+</section>
+<section class="inst" id="university-of-michigan">
+<h3>University of Michigan</h3>
+<p class="scope">Ann Arbor</p>
+<table><thead><tr><th>Fall</th><th class="n">Black</th><th class="n">First-year class</th><th class="n">Share</th><th class="n">Race unknown</th><th class="n">Unknown share</th></tr></thead><tbody>
+<tr><td>2023</td><td class='n'>432</td><td class='n'>7,466</td><td class='n'><span class='bar' style='width:32px'></span>5.79%</td><td class='n'>&mdash;</td><td class='n'>&mdash;</td></tr>
+<tr><td>2024</td><td class='n'>459</td><td class='n'>7,278</td><td class='n'><span class='bar' style='width:35px'></span>6.31%</td><td class='n'>&mdash;</td><td class='n'>&mdash;</td></tr>
+<tr><td>2025</td><td class='n'>487</td><td class='n'>8,178</td><td class='n'><span class='bar' style='width:33px'></span>5.96%</td><td class='n'>&mdash;</td><td class='n'>&mdash;</td></tr>
+</tbody></table>
+<p class="note">Michigan Proposal 2 (2006) ban state.</p>
+<p class="vf"><strong>Verification:</strong> 2023 verified count-for-count against Michigan&#x27;s own CDS</p>
+</section>
+<section class="inst" id="university-of-north-carolina-at-chapel-hill">
+<h3>University of North Carolina at Chapel Hill</h3>
+<p class="scope">Transfers excluded</p>
+<table><thead><tr><th>Fall</th><th class="n">Black</th><th class="n">First-year class</th><th class="n">Share</th><th class="n">Race unknown</th><th class="n">Unknown share</th></tr></thead><tbody>
+<tr><td>2023</td><td class='n'>373</td><td class='n'>4,699</td><td class='n'><span class='bar' style='width:44px'></span>7.94%</td><td class='n'>104</td><td class='n'>2.21%</td></tr>
+<tr><td>2024</td><td class='n'>244</td><td class='n'>4,640</td><td class='n'><span class='bar' style='width:29px'></span>5.26%</td><td class='n'>173</td><td class='n'>3.73%</td></tr>
+<tr><td>2025</td><td class='n'>250</td><td class='n'>5,091</td><td class='n'><span class='bar' style='width:27px'></span>4.91%</td><td class='n'>212</td><td class='n'>4.16%</td></tr>
+</tbody></table>
+<p class="note">Card #1 used UNC&#x27;s release figure (first-year plus transfer). Not comparable to B2.</p>
+<p class="vf"><strong>Verification:</strong> row-sums + B1/C1 equal B2 + IPEDS 2023-24</p>
+</section>
+<section class="inst" id="university-of-notre-dame">
+<h3>University of Notre Dame</h3>
+<p class="scope">Single campus</p>
+<table><thead><tr><th>Fall</th><th class="n">Black</th><th class="n">First-year class</th><th class="n">Share</th><th class="n">Race unknown</th><th class="n">Unknown share</th></tr></thead><tbody>
+<tr><td>2023</td><td class='n'>132</td><td class='n'>2,075</td><td class='n'><span class='bar' style='width:35px'></span>6.36%</td><td class='n'>56</td><td class='n'>2.70%</td></tr>
+<tr><td>2024</td><td class='n'>70</td><td class='n'>2,082</td><td class='n'><span class='bar' style='width:18px'></span>3.36%</td><td class='n'>45</td><td class='n'>2.16%</td></tr>
+<tr><td>2025</td><td class='n'>89</td><td class='n'>2,118</td><td class='n'><span class='bar' style='width:23px'></span>4.20%</td><td class='n'>66</td><td class='n'>3.12%</td></tr>
+</tbody></table>
+<p class="vf"><strong>Verification:</strong> row-sums; Fall 2024 cell verified page and row; B2 = C1 all years &middot; <a href="https://iris.nd.edu/institutional-research/common-data-set-cds/">source</a></p>
+</section>
+<section class="inst" id="university-of-pennsylvania">
+<h3>University of Pennsylvania</h3>
+<table><thead><tr><th>Fall</th><th class="n">Black</th><th class="n">First-year class</th><th class="n">Share</th><th class="n">Race unknown</th><th class="n">Unknown share</th></tr></thead><tbody>
+<tr><td>2023</td><td class='n'>236</td><td class='n'>2,415</td><td class='n'><span class='bar' style='width:54px'></span>9.77%</td><td class='n'>114</td><td class='n'>4.72%</td></tr>
+<tr><td>2024</td><td class='n'>206</td><td class='n'>2,393</td><td class='n'><span class='bar' style='width:47px'></span>8.61%</td><td class='n'>194</td><td class='n'>8.11%</td></tr>
+<tr><td>2025</td><td class='n'>231</td><td class='n'>2,414</td><td class='n'><span class='bar' style='width:53px'></span>9.57%</td><td class='n'>198</td><td class='n'>8.20%</td></tr>
+</tbody></table>
+<p class="note">Penn C1 runs +1/+2/+6 above B2; B2 used. Full nine-category breakdown on Card #18 (Fall 2025).</p>
+<p class="vf"><strong>Verification:</strong> row-sums exact + IPEDS 2023-24</p>
+</section>
+<section class="inst" id="university-of-southern-california">
+<h3>University of Southern California</h3>
+<table><thead><tr><th>Fall</th><th class="n">Black</th><th class="n">First-year class</th><th class="n">Share</th><th class="n">Race unknown</th><th class="n">Unknown share</th></tr></thead><tbody>
+<tr><td>2023</td><td class='n'>283</td><td class='n'>3,633</td><td class='n'><span class='bar' style='width:43px'></span>7.79%</td><td class='n'>58</td><td class='n'>1.60%</td></tr>
+<tr><td>2024</td><td class='n'>231</td><td class='n'>3,489</td><td class='n'><span class='bar' style='width:36px'></span>6.62%</td><td class='n'>482</td><td class='n'>13.81%</td></tr>
+<tr><td>2025</td><td class='n'>215</td><td class='n'>3,759</td><td class='n'><span class='bar' style='width:31px'></span>5.72%</td><td class='n'>138</td><td class='n'>3.67%</td></tr>
+</tbody></table>
+<p class="note">Race-unknown jumps from 58 to 482 in Fall 2024. No cause claimed.</p>
+<p class="vf"><strong>Verification:</strong> 2025 independently confirmed; row-sums exact</p>
+</section>
+<section class="inst" id="university-of-texas-at-austin">
+<h3>University of Texas at Austin</h3>
+<table><thead><tr><th>Fall</th><th class="n">Black</th><th class="n">First-year class</th><th class="n">Share</th><th class="n">Race unknown</th><th class="n">Unknown share</th></tr></thead><tbody>
+<tr><td>2023</td><td class='n'>469</td><td class='n'>9,385</td><td class='n'><span class='bar' style='width:28px'></span>5.00%</td><td class='n'>169</td><td class='n'>1.80%</td></tr>
+<tr><td>2024</td><td class='n'>415</td><td class='n'>9,210</td><td class='n'><span class='bar' style='width:25px'></span>4.51%</td><td class='n'>396</td><td class='n'>4.30%</td></tr>
+<tr><td>2025</td><td class='n'>422</td><td class='n'>9,900</td><td class='n'><span class='bar' style='width:23px'></span>4.26%</td><td class='n'>465</td><td class='n'>4.70%</td></tr>
+</tbody></table>
+<p class="note">UT considered race in admissions until June 2023. Files are hosted on UT&#x27;s Box tenant rather than a utexas.edu path.</p>
+<p class="vf"><strong>Verification:</strong> SHA-256 verified; row-sums exact; B1 = B2 = C1 all years &middot; <a href="https://reports.utexas.edu/common-data-set/pdf">source</a></p>
+</section>
+<section class="inst" id="university-of-virginia">
+<h3>University of Virginia</h3>
+<table><thead><tr><th>Fall</th><th class="n">Black</th><th class="n">First-year class</th><th class="n">Share</th><th class="n">Race unknown</th><th class="n">Unknown share</th></tr></thead><tbody>
+<tr><td>2023</td><td class='n'>324</td><td class='n'>3,966</td><td class='n'><span class='bar' style='width:45px'></span>8.17%</td><td class='n'>&mdash;</td><td class='n'>&mdash;</td></tr>
+<tr><td>2024</td><td class='n'>287</td><td class='n'>3,961</td><td class='n'><span class='bar' style='width:40px'></span>7.25%</td><td class='n'>&mdash;</td><td class='n'>&mdash;</td></tr>
+</tbody></table>
+<p class="note">Fall 2025 count not published by UVA. Never back-calculated.</p>
+<p class="vf"><strong>Verification:</strong> row-sums</p>
+</section>
+<section class="inst" id="university-of-washington">
+<h3>University of Washington</h3>
+<p class="scope">Seattle</p>
+<table><thead><tr><th>Fall</th><th class="n">Black</th><th class="n">First-year class</th><th class="n">Share</th><th class="n">Race unknown</th><th class="n">Unknown share</th></tr></thead><tbody>
+<tr><td>2023</td><td class='n'>262</td><td class='n'>7,011</td><td class='n'><span class='bar' style='width:21px'></span>3.74%</td><td class='n'>&mdash;</td><td class='n'>&mdash;</td></tr>
+<tr><td>2024</td><td class='n'>324</td><td class='n'>7,196</td><td class='n'><span class='bar' style='width:25px'></span>4.50%</td><td class='n'>425</td><td class='n'>5.91%</td></tr>
+<tr><td>2025</td><td class='n'>273</td><td class='n'>7,133</td><td class='n'><span class='bar' style='width:21px'></span>3.83%</td><td class='n'>729</td><td class='n'>10.22%</td></tr>
+</tbody></table>
+<p class="note">Washington I-200 (1998) ban state. Originally third-party parsed; upgraded to primary.</p>
+<p class="vf"><strong>Verification:</strong> re-verified Nov 28 against UW&#x27;s own PDFs, rows match &middot; <a href="https://cdn.uw.edu/">source</a></p>
+</section>
+<section class="inst" id="vanderbilt-university">
+<h3>Vanderbilt University</h3>
+<table><thead><tr><th>Fall</th><th class="n">Black</th><th class="n">First-year class</th><th class="n">Share</th><th class="n">Race unknown</th><th class="n">Unknown share</th></tr></thead><tbody>
+<tr><td>2023</td><td class='n'>186</td><td class='n'>1,622</td><td class='n'><span class='bar' style='width:63px'></span>11.47%</td><td class='n'>48</td><td class='n'>2.96%</td></tr>
+<tr><td>2024</td><td class='n'>100</td><td class='n'>1,630</td><td class='n'><span class='bar' style='width:34px'></span>6.13%</td><td class='n'>107</td><td class='n'>6.56%</td></tr>
+<tr><td>2025</td><td class='n'>97</td><td class='n'>1,635</td><td class='n'><span class='bar' style='width:33px'></span>5.93%</td><td class='n'>117</td><td class='n'>7.16%</td></tr>
+</tbody></table>
+<p class="note">Published as .xlsx workbooks.</p>
+<p class="vf"><strong>Verification:</strong> SHA-256 verified; row-sums exact; B1 = B2 = C1 all years &middot; <a href="https://cdn.vanderbilt.edu/">source</a></p>
+</section>
+<section class="inst" id="washington-university-in-st-louis">
+<h3>Washington University in St. Louis</h3>
+<table><thead><tr><th>Fall</th><th class="n">Black</th><th class="n">First-year class</th><th class="n">Share</th><th class="n">Race unknown</th><th class="n">Unknown share</th></tr></thead><tbody>
+<tr><td>2023</td><td class='n'>146</td><td class='n'>1,828</td><td class='n'><span class='bar' style='width:44px'></span>7.99%</td><td class='n'>18</td><td class='n'>0.98%</td></tr>
+<tr><td>2024</td><td class='n'>106</td><td class='n'>1,847</td><td class='n'><span class='bar' style='width:32px'></span>5.74%</td><td class='n'>96</td><td class='n'>5.20%</td></tr>
+<tr><td>2025</td><td class='n'>142</td><td class='n'>1,961</td><td class='n'><span class='bar' style='width:40px'></span>7.24%</td><td class='n'>61</td><td class='n'>3.11%</td></tr>
+</tbody></table>
+<p class="vf"><strong>Verification:</strong> row-sums</p>
+</section>
+<section class="inst" id="yale-university">
+<h3>Yale University</h3>
+<table><thead><tr><th>Fall</th><th class="n">Black</th><th class="n">First-year class</th><th class="n">Share</th><th class="n">Race unknown</th><th class="n">Unknown share</th></tr></thead><tbody>
+<tr><td>2023</td><td class='n'>156</td><td class='n'>1,641</td><td class='n'><span class='bar' style='width:52px'></span>9.51%</td><td class='n'>&mdash;</td><td class='n'>&mdash;</td></tr>
+<tr><td>2024</td><td class='n'>149</td><td class='n'>1,554</td><td class='n'><span class='bar' style='width:53px'></span>9.59%</td><td class='n'>&mdash;</td><td class='n'>&mdash;</td></tr>
+<tr><td>2025</td><td class='n'>137</td><td class='n'>1,633</td><td class='n'><span class='bar' style='width:46px'></span>8.39%</td><td class='n'>53</td><td class='n'>3.25%</td></tr>
+</tbody></table>
+<p class="note">Yale&#x27;s overlapping release figures (14/14/12) excluded as wrong metric.</p>
+<p class="vf"><strong>Verification:</strong> row-sums (2025 nine rows sum to 1,633) &middot; <a href="https://oir.yale.edu/">source</a></p>
+</section>
+
+</main>
+<footer><div class="wrap">
+<p>Every figure is drawn from the named institution's own Common Data Set. NSN College Scoreboard does not
+interpret the data or assign a direction of improvement.</p>
+<p>Free to use with credit, under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+Corrections are welcome and will be published &mdash;
+<a href="https://github.com/nsn-scoreboard/data/issues">open an issue</a>.</p>
+<p>Cite as: NSN College Scoreboard, <em>First-year enrollment from Common Data Set section B2</em>, 2026.
+https://github.com/nsn-scoreboard/data</p>
+</div></footer>
+</body></html>
