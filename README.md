@@ -2,7 +2,7 @@
 
 First-year enrollment figures taken from each institution's own **Common Data Set**, section B2, with the counts, denominators and sources needed to check every number.
 
-**40 US institutions · Fall 2023, 2024 and 2025 · 117 rows**
+**42 US institutions · Fall 2023, 2024 and 2025 · 123 rows**
 
 | | |
 |---|---|
@@ -35,7 +35,7 @@ Harvard, Fall 2025, is the clearest example in this dataset. The university's ow
 
 Every row carries the share of the entering class whose race is not recorded, because reading the Black share without it is misleading. Those students sit inside the denominator.
 
-In Fall 2025 that share runs from **1.0%** at the University of Georgia to **10.2%** at the University of Washington. Two institutions' Black shares are not strictly comparable unless their unknown shares are compared too.
+In Fall 2025 that share runs from **0.5%** at Auburn to **10.2%** at the University of Washington. Two institutions' Black shares are not strictly comparable unless their unknown shares are compared too.
 
 ## How figures are checked
 

@@ -58,7 +58,7 @@ Scopes in this dataset include: Arizona State (Campus Immersion only; Digital Im
 
 The share of an entering class whose race is not reported is published alongside the Black share wherever it is recorded, because the two move together and reading one without the other is misleading.
 
-A Black share that falls while the unknown share rises has not necessarily fallen. Those students are inside the denominator. The unknown share varies widely across institutions in the same year — in Fall 2025 it ranges from about 1% to above 9% — so cross-institutional comparisons of the Black share are not comparisons of like with like unless the unknown shares are also compared.
+A Black share that falls while the unknown share rises has not necessarily fallen. Those students are inside the denominator. The unknown share varies widely across institutions in the same year — in Fall 2025 it ranges from under 0.5% to above 10% — so cross-institutional comparisons of the Black share are not comparisons of like with like unless the unknown shares are also compared.
 
 A separate caution: an institution's own release may report a *did not disclose* share that differs from the CDS race-unknown share, because the two are computed on different denominators. Where both exist, the CDS figure is labelled as such.
 
@@ -85,7 +85,7 @@ The `verification` column records how each figure was checked. They are not equi
 - **Hash-verified** — the source document was downloaded from the institution's own domain and read from the file bytes, with a SHA-256 hash recorded. This is the standard. Johns Hopkins, Arizona and Arizona State meet it.
 - **Row-sums and cross-checks** — the nine category counts sum exactly to the published total, and the figure agrees with B1, C1 or IPEDS where those are available.
 - **Cell-verified** — a specific cell was read directly from the source document, with page and row recorded.
-- **Counts not recorded** — fourteen institutions in this dataset carry a percentage with no count or denominator in the working record. These were verified when published but the underlying counts were never carried forward. They are marked `counts_recorded = no` and are a known gap being re-pulled.
+- **Counts not recorded** — one institution in this dataset, Brown, carries a percentage with no count or denominator. Brown publishes no Common Data Set file on any Brown domain; the only copies are third-party mirrors, and the Fall 2025 mirror reports a figure identical to Brown's Fall 2024 total, which is the signature of a copy error. Those mirror counts are deliberately not published here. The row is marked `counts_recorded = no`. Thirteen other institutions carried percentages only until the December 2026 re-pull, which recovered their counts from the institutions' own files.
 
 ## 7. Known limitations
 
